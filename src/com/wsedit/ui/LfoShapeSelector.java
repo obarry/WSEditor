@@ -54,7 +54,7 @@ public class LfoShapeSelector extends JPanel {
             setFocusPainted(false);
             setContentAreaFilled(false);
             setBorderPainted(true);
-            setBorder(BorderFactory.createLineBorder(UiKit.BORDER_STRONG, 1));
+            setBorder(BorderFactory.createLineBorder(UiKit.border(), 1));
             setToolTipText(shape.name().charAt(0) + shape.name().substring(1).toLowerCase());
         }
 
@@ -65,13 +65,13 @@ public class LfoShapeSelector extends JPanel {
 
             int W = getWidth(), H = getHeight();
             if (isSelected()) {
-                g2.setColor(UiKit.ACCENT_LIGHT);
+                g2.setColor(UiKit.accentBg());
                 g2.fillRoundRect(0, 0, W, H, 6, 6);
-                g2.setColor(UiKit.ACCENT);
+                g2.setColor(UiKit.accent());
                 g2.drawRoundRect(0, 0, W-1, H-1, 6, 6);
             }
 
-            g2.setColor(isSelected() ? UiKit.ACCENT : UiKit.TEXT_SECONDARY);
+            g2.setColor(isSelected() ? UiKit.accent() : UiKit.textMuted());
             g2.setStroke(new BasicStroke(1.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
             int px = 4, py = 5, pw = W - 8, ph = H - 10;

@@ -24,7 +24,7 @@ public class PatchEditorPanel extends JPanel {
     public PatchEditorPanel(PatchModel model) {
         this.model = model;
         setLayout(new BorderLayout(0, 0));
-        setBackground(UiKit.BG_PRIMARY);
+        setBackground(UiKit.bg());
 
         add(buildPatchHeader(), BorderLayout.NORTH);
         add(buildScrollableBody(), BorderLayout.CENTER);
@@ -33,25 +33,25 @@ public class PatchEditorPanel extends JPanel {
     // ── Patch header: bank/name badge + wave tabs ─────────────────────────────
     private JPanel buildPatchHeader() {
         JPanel outer = new JPanel(new BorderLayout());
-        outer.setBackground(UiKit.BG_SECONDARY);
-        outer.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, UiKit.BORDER));
+        outer.setBackground(UiKit.bgSecondary());
+        outer.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, UiKit.border()));
 
         // Info strip
         JPanel info = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 6));
         info.setOpaque(false);
 
         JLabel badge = new JLabel("Bank " + model.bank + " · #" + model.number);
-        badge.setFont(UiKit.FONT_SMALL);
-        badge.setForeground(UiKit.ACCENT);
-        badge.setBackground(UiKit.ACCENT_LIGHT);
+        badge.setFont(UiKit.fontSmall());
+        badge.setForeground(UiKit.accent());
+        badge.setBackground(UiKit.accentBg());
         badge.setOpaque(true);
         badge.setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createLineBorder(new Color(0x1A73E8, false), 0),
             BorderFactory.createEmptyBorder(2, 8, 2, 8)));
 
         JLabel name = new JLabel(model.name);
-        name.setFont(UiKit.FONT_TITLE);
-        name.setForeground(UiKit.TEXT_PRIMARY);
+        name.setFont(UiKit.fontTitle());
+        name.setForeground(UiKit.textPrimary());
 
         JLabel struct = pill(model.structure + " osc");
         JLabel sync   = pill("Hard Sync: " + (model.hardSync ? "on" : "off"));
@@ -83,25 +83,25 @@ public class PatchEditorPanel extends JPanel {
 
     private JPanel buildWaveTabs() {
         JPanel tabs = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
-        tabs.setBackground(UiKit.BG_PRIMARY);
-        tabs.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, UiKit.BORDER));
+        tabs.setBackground(UiKit.bg());
+        tabs.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, UiKit.border()));
 
         String[] labels = {"Toutes", "A", "B", "C", "D"};
         ButtonGroup bg = new ButtonGroup();
         for (int i = 0; i < labels.length; i++) {
             final int idx = i;
             JToggleButton btn = new JToggleButton(labels[i]);
-            btn.setFont(UiKit.FONT_BOLD);
+            btn.setFont(UiKit.fontBold());
             btn.setSelected(i == 1);
             btn.setFocusPainted(false);
             btn.setContentAreaFilled(false);
             btn.setOpaque(false);
             btn.setBorderPainted(false);
             btn.setPreferredSize(new Dimension(64, 28));
-            btn.setForeground(i == 1 ? UiKit.ACCENT : UiKit.TEXT_SECONDARY);
+            btn.setForeground(i == 1 ? UiKit.accent() : UiKit.textMuted());
             btn.addActionListener(e -> {
                 currentWave = idx;
-                btn.setForeground(UiKit.ACCENT);
+                btn.setForeground(UiKit.accent());
             });
             bg.add(btn);
             tabs.add(btn);
@@ -112,7 +112,7 @@ public class PatchEditorPanel extends JPanel {
     // ── Scrollable 2-column body ───────────────────────────────────────────────
     private JScrollPane buildScrollableBody() {
         JPanel body = new JPanel();
-        body.setBackground(UiKit.BG_PRIMARY);
+        body.setBackground(UiKit.bg());
         buildTwoColumnLayout(body);
 
         JScrollPane scroll = new JScrollPane(body);
@@ -136,7 +136,7 @@ public class PatchEditorPanel extends JPanel {
 
         for (JPanel[] pair : pairs) {
             JPanel row = new JPanel(new GridLayout(1, 2, 0, 0));
-            row.setBackground(UiKit.BG_PRIMARY);
+            row.setBackground(UiKit.bg());
             row.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
             row.add(pair[0]);
             row.add(pair[1]);
@@ -151,9 +151,9 @@ public class PatchEditorPanel extends JPanel {
     private JPanel section(String title) {
         JPanel p = new JPanel();
         p.setLayout(new BoxLayout(p, BoxLayout.Y_AXIS));
-        p.setBackground(UiKit.BG_PRIMARY);
+        p.setBackground(UiKit.bg());
         p.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createMatteBorder(0, 0, 1, 1, UiKit.BORDER),
+            BorderFactory.createMatteBorder(0, 0, 1, 1, UiKit.border()),
             BorderFactory.createEmptyBorder(10, 12, 10, 12)
         ));
         p.add(UiKit.sectionLabel(title));
@@ -260,15 +260,15 @@ public class PatchEditorPanel extends JPanel {
     private void addEnvCell(JPanel grid, EnvelopePanel env,
                              String lbl, int min, int max, int val, int field) {
         JLabel label = new JLabel(lbl);
-        label.setFont(UiKit.FONT_SMALL);
-        label.setForeground(UiKit.TEXT_SECONDARY);
+        label.setFont(UiKit.fontSmall());
+        label.setForeground(UiKit.textMuted());
 
         JSlider s = new JSlider(min, max, val);
         s.setOpaque(false);
 
         JLabel vl = new JLabel(String.valueOf(val));
-        vl.setFont(UiKit.FONT_MONO.deriveFont(11f));
-        vl.setForeground(UiKit.TEXT_PRIMARY);
+        vl.setFont(UiKit.fontMono().deriveFont(11f));
+        vl.setForeground(UiKit.textPrimary());
         vl.setPreferredSize(new Dimension(28, 16));
         vl.setHorizontalAlignment(SwingConstants.RIGHT);
 
@@ -379,9 +379,9 @@ public class PatchEditorPanel extends JPanel {
 
     private JPanel buildBusSection() {
         JPanel p = new JPanel(new WrapLayout(FlowLayout.LEFT, 10, 6));
-        p.setBackground(UiKit.SECTION_BG);
+        p.setBackground(UiKit.bgSecondary());
         p.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createMatteBorder(1, 0, 0, 0, UiKit.BORDER),
+            BorderFactory.createMatteBorder(1, 0, 0, 0, UiKit.border()),
             BorderFactory.createEmptyBorder(6, 12, 6, 12)
         ));
         p.add(UiKit.sectionLabel("Bus FX (Wave A)"));
@@ -395,7 +395,7 @@ public class PatchEditorPanel extends JPanel {
 
         JPanel panRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 0));
         panRow.setOpaque(false);
-        panRow.add(new JLabel("A-B Pan mod") {{ setFont(UiKit.FONT_SMALL); setForeground(UiKit.TEXT_HINT); }});
+        panRow.add(new JLabel("A-B Pan mod") {{ setFont(UiKit.fontSmall()); setForeground(UiKit.textMuted()); }});
         panRow.add(UiKit.combo("Velocity","CTRKB","Off","Wheel"));
         JComponent[] sw = UiKit.labeledSlider(-127,127,model.abPanAmt,"",true);
         ((JSlider)sw[0]).setPreferredSize(new Dimension(80,22));
@@ -407,8 +407,8 @@ public class PatchEditorPanel extends JPanel {
     // ── Bottom action bar (called from MainFrame) ──────────────────────────────
     public static JPanel buildBottomBar() {
         JPanel bar = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 6));
-        bar.setBackground(UiKit.BG_SECONDARY);
-        bar.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, UiKit.BORDER));
+        bar.setBackground(UiKit.bgSecondary());
+        bar.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, UiKit.border()));
 
         bar.add(actionButton("↓  Lire depuis HW",  false));
         bar.add(actionButton("↑  Envoyer vers HW", true));
@@ -427,8 +427,8 @@ public class PatchEditorPanel extends JPanel {
         dot.setPreferredSize(new Dimension(10,14));
         dot.setOpaque(false);
         JLabel midi = new JLabel("Wavestation SR — ch.1 · Bank 1 · Patch #26");
-        midi.setFont(UiKit.FONT_SMALL);
-        midi.setForeground(UiKit.TEXT_HINT);
+        midi.setFont(UiKit.fontSmall());
+        midi.setForeground(UiKit.textMuted());
         status.add(dot); status.add(midi);
         bar.add(status);
         return bar;
@@ -437,9 +437,9 @@ public class PatchEditorPanel extends JPanel {
     // ── Small helpers ──────────────────────────────────────────────────────────
     private static JButton actionButton(String text, boolean primary) {
         JButton b = new JButton(text);
-        b.setFont(UiKit.FONT_LABEL);
+        b.setFont(UiKit.fontLabel());
         if (primary) {
-            b.setBackground(UiKit.ACCENT);
+            b.setBackground(UiKit.accent());
             b.setForeground(Color.WHITE);
             b.setOpaque(true);
         }
@@ -448,24 +448,24 @@ public class PatchEditorPanel extends JPanel {
 
     private JLabel pill(String text) {
         JLabel l = new JLabel(text);
-        l.setFont(UiKit.FONT_SMALL);
-        l.setForeground(UiKit.TEXT_SECONDARY);
+        l.setFont(UiKit.fontSmall());
+        l.setForeground(UiKit.textMuted());
         l.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(UiKit.BORDER_STRONG, 1),
+            BorderFactory.createLineBorder(UiKit.border(), 1),
             BorderFactory.createEmptyBorder(1, 6, 1, 6)));
         return l;
     }
 
     private JButton iconButton(String label) {
         JButton b = new JButton(label);
-        b.setFont(UiKit.FONT_TITLE);
+        b.setFont(UiKit.fontTitle());
         b.setPreferredSize(new Dimension(28, 26));
         return b;
     }
 
     private JButton smallButton(String label) {
         JButton b = new JButton(label);
-        b.setFont(UiKit.FONT_LABEL);
+        b.setFont(UiKit.fontLabel());
         return b;
     }
 
@@ -473,10 +473,10 @@ public class PatchEditorPanel extends JPanel {
         JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 0));
         row.setOpaque(false);
         JLabel l = new JLabel(label);
-        l.setFont(UiKit.FONT_SMALL); l.setForeground(UiKit.TEXT_SECONDARY);
+        l.setFont(UiKit.fontSmall()); l.setForeground(UiKit.textMuted());
         JComboBox<String> c = new JComboBox<>(items);
         c.setSelectedItem(selected);
-        c.setFont(UiKit.FONT_LABEL);
+        c.setFont(UiKit.fontLabel());
         row.add(l); row.add(c);
         return row;
     }
@@ -485,7 +485,7 @@ public class PatchEditorPanel extends JPanel {
         JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 0));
         row.setOpaque(false);
         JCheckBox cb = new JCheckBox(label, checked);
-        cb.setFont(UiKit.FONT_LABEL);
+        cb.setFont(UiKit.fontLabel());
         cb.setOpaque(false);
         row.add(cb);
         return row;

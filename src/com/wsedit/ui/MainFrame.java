@@ -27,14 +27,14 @@ public class MainFrame extends JFrame {
 
     private JPanel buildContent() {
         JPanel root = new JPanel(new BorderLayout(0, 0));
-        root.setBackground(UiKit.BG_PRIMARY);
+        root.setBackground(UiKit.bg());
 
         // ── Title bar (simulated Windows 11 chrome) ───────────────────────────
         root.add(buildTitleBar(), BorderLayout.NORTH);
 
         // ── App-level tab pane ────────────────────────────────────────────────
         JTabbedPane tabs = new JTabbedPane(JTabbedPane.TOP);
-        tabs.setFont(UiKit.FONT_BOLD);
+        tabs.setFont(UiKit.fontBold());
 
         // Patch tab — fully implemented
         PatchEditorPanel patchPanel = new PatchEditorPanel(patchModel);
@@ -67,17 +67,17 @@ public class MainFrame extends JFrame {
     // ── Title bar ─────────────────────────────────────────────────────────────
     private JPanel buildTitleBar() {
         JPanel bar = new JPanel(new BorderLayout());
-        bar.setBackground(UiKit.BG_SECONDARY);
-        bar.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, UiKit.BORDER));
+        bar.setBackground(UiKit.bgSecondary());
+        bar.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, UiKit.border()));
         bar.setPreferredSize(new Dimension(0, 36));
 
         // Left: window controls (decorative, native frame handles them)
         JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 9));
         left.setOpaque(false);
-        for (Color c : new Color[]{UiKit.BORDER_STRONG, UiKit.BORDER_STRONG, UiKit.BORDER_STRONG}) {
+        for (Color c : new Color[]{UiKit.border(), UiKit.border(), UiKit.border()}) {
             JPanel dot = new JPanel() {
                 @Override protected void paintComponent(Graphics g) {
-                    g.setColor(UiKit.BORDER_STRONG);
+                    g.setColor(UiKit.border());
                     g.fillOval(0, 0, 11, 11);
                 }
             };
@@ -88,15 +88,15 @@ public class MainFrame extends JFrame {
 
         // Center: app title
         JLabel title = new JLabel("Korg Wavestation SR — Editor");
-        title.setFont(UiKit.FONT_BASE);
-        title.setForeground(UiKit.TEXT_SECONDARY);
+        title.setFont(UiKit.fontBase());
+        title.setForeground(UiKit.textMuted());
         title.setHorizontalAlignment(SwingConstants.CENTER);
 
         // Right: save indicator
         JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 12, 8));
         right.setOpaque(false);
         JLabel saved = new JLabel("● Unsaved changes");
-        saved.setFont(UiKit.FONT_SMALL);
+        saved.setFont(UiKit.fontSmall());
         saved.setForeground(new Color(0xF4B400));
         right.add(saved);
 
@@ -109,31 +109,31 @@ public class MainFrame extends JFrame {
     // ── Bottom MIDI device bar ────────────────────────────────────────────────
     private JPanel buildMidiBar() {
         JPanel bar = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 5));
-        bar.setBackground(UiKit.BG_SECONDARY);
-        bar.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, UiKit.BORDER));
+        bar.setBackground(UiKit.bgSecondary());
+        bar.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, UiKit.border()));
 
         // MIDI IN
         JLabel inLbl = new JLabel("MIDI IN");
-        inLbl.setFont(UiKit.FONT_SMALL); inLbl.setForeground(UiKit.TEXT_HINT);
+        inLbl.setFont(UiKit.fontSmall()); inLbl.setForeground(UiKit.textMuted());
         JComboBox<String> midiIn = new JComboBox<>(new String[]{
             "— Aucun —", "Wavestation MIDI OUT", "USB MIDI 1"});
-        midiIn.setFont(UiKit.FONT_LABEL);
+        midiIn.setFont(UiKit.fontLabel());
         midiIn.setPreferredSize(new Dimension(200, 26));
 
         // MIDI OUT
         JLabel outLbl = new JLabel("MIDI OUT");
-        outLbl.setFont(UiKit.FONT_SMALL); outLbl.setForeground(UiKit.TEXT_HINT);
+        outLbl.setFont(UiKit.fontSmall()); outLbl.setForeground(UiKit.textMuted());
         JComboBox<String> midiOut = new JComboBox<>(new String[]{
             "— Aucun —", "Wavestation MIDI IN", "USB MIDI 1"});
-        midiOut.setFont(UiKit.FONT_LABEL);
+        midiOut.setFont(UiKit.fontLabel());
         midiOut.setPreferredSize(new Dimension(200, 26));
 
         // Channel
         JLabel chLbl = new JLabel("Canal");
-        chLbl.setFont(UiKit.FONT_SMALL); chLbl.setForeground(UiKit.TEXT_HINT);
+        chLbl.setFont(UiKit.fontSmall()); chLbl.setForeground(UiKit.textMuted());
         JComboBox<String> ch = new JComboBox<>(
             new String[]{"1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16"});
-        ch.setFont(UiKit.FONT_LABEL);
+        ch.setFont(UiKit.fontLabel());
         ch.setPreferredSize(new Dimension(52, 26));
 
         // Connection indicator
@@ -146,11 +146,11 @@ public class MainFrame extends JFrame {
         indicator.setPreferredSize(new Dimension(10, 14));
         indicator.setOpaque(false);
         JLabel connStatus = new JLabel("Non connecté");
-        connStatus.setFont(UiKit.FONT_SMALL);
-        connStatus.setForeground(UiKit.TEXT_HINT);
+        connStatus.setFont(UiKit.fontSmall());
+        connStatus.setForeground(UiKit.textMuted());
 
         JButton connect = new JButton("Connecter");
-        connect.setFont(UiKit.FONT_LABEL);
+        connect.setFont(UiKit.fontLabel());
         connect.addActionListener(e -> {
             // Stub: in real code, open MIDI device here
             JOptionPane.showMessageDialog(this,
@@ -172,29 +172,29 @@ public class MainFrame extends JFrame {
     // ── Placeholder panel for unimplemented tabs ──────────────────────────────
     private JPanel buildPlaceholder(String name, String description) {
         JPanel p = new JPanel(new GridBagLayout());
-        p.setBackground(UiKit.BG_PRIMARY);
+        p.setBackground(UiKit.bg());
 
         JPanel card = new JPanel();
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
-        card.setBackground(UiKit.BG_SECONDARY);
+        card.setBackground(UiKit.bgSecondary());
         card.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(UiKit.BORDER, 1),
+            BorderFactory.createLineBorder(UiKit.border(), 1),
             BorderFactory.createEmptyBorder(28, 36, 28, 36)));
 
         JLabel title = new JLabel(name);
         title.setFont(new Font("Segoe UI", Font.PLAIN, 22));
-        title.setForeground(UiKit.TEXT_PRIMARY);
+        title.setForeground(UiKit.textPrimary());
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JLabel sub = new JLabel("<html><center>" +
             description.replace("\n", "<br>") + "</center></html>");
-        sub.setFont(UiKit.FONT_BASE);
-        sub.setForeground(UiKit.TEXT_SECONDARY);
+        sub.setFont(UiKit.fontBase());
+        sub.setForeground(UiKit.textMuted());
         sub.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JLabel tag = new JLabel("— à implémenter —");
-        tag.setFont(UiKit.FONT_SMALL);
-        tag.setForeground(UiKit.TEXT_HINT);
+        tag.setFont(UiKit.fontSmall());
+        tag.setForeground(UiKit.textMuted());
         tag.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         card.add(title);

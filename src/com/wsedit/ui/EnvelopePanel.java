@@ -25,9 +25,8 @@ public class EnvelopePanel extends JPanel {
         loadFrom(m);
         setPreferredSize(new Dimension(200, 72));
         setMinimumSize(new Dimension(80, 60));
-        setBackground(UiKit.BG_SECONDARY);
-        setBorder(BorderFactory.createLineBorder(UiKit.BORDER, 1));
-    }
+        setBackground(UiKit.bgSecondary());
+        setBorder(BorderFactory.createLineBorder(UiKit.border(), 1));    }
 
     public void setT1(int v){ t1=v; repaint(); }
     public void setL0(int v){ l0=v; repaint(); }
@@ -113,7 +112,7 @@ public class EnvelopePanel extends JPanel {
 
         // Labels
         g2.setFont(new Font("Segoe UI", Font.PLAIN, 9));
-        g2.setColor(UiKit.TEXT_HINT);
+        g2.setColor(UiKit.textMuted());
         String[] lbl = {"T1","T2","T3","Sus","T4"};
         double[] xs  = { x1,  x2,  x3,  x4,  x5 };
         for (int i = 0; i < lbl.length; i++) {
